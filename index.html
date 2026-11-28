@@ -99,17 +99,18 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .item p{font-weight:600}
 @media(max-width:820px){.sgrid{grid-template-columns:1fr}.left{position:static}.tl{padding-left:28px}.item{min-height:34vh}.item:before{left:-37px}}
 /* contact */
-#contact{background:#1a1818;color:#ECE8E4;padding:80px clamp(16px,5vw,72px) 72px}
-#contact h2{font-size:clamp(32px,4.4vw,60px);margin-bottom:30px}#contact .crow{max-width:820px}
-.crow{display:grid;grid-template-columns:150px 1fr;gap:8px 24px;align-items:baseline;border-top:1px solid #3d3a38;padding:18px 0}
+#contact{background:#1a1818;color:#ECE8E4;padding:80px clamp(16px,5vw,72px) 72px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:clamp(32px,6vw,96px);align-items:start}
+#contact h2{font-size:clamp(32px,4.4vw,60px);margin-bottom:30px}#contact h2,#contact .crow,#contact .help{grid-column:1}#contact .crow:last-of-type{border-bottom:1px solid #3d3a38}#contact .help{margin-top:26px;max-width:440px;font-size:15px;color:#8d8884}#contact .crow{max-width:none}
+.crow{display:grid;grid-template-columns:110px 1fr;gap:8px 24px;align-items:baseline;border-top:1px solid #3d3a38;padding:22px 0}
 .crow span{color:#8d8884;font-size:15px}
-.crow a{font:500 clamp(16px,1.7vw,21px)/1.3 var(--f);word-break:break-word;transition:color .2s}
+.crow a,.crow b{font:500 clamp(16px,1.7vw,21px)/1.3 var(--f);word-break:break-word;transition:color .2s}
 .crow a:hover{color:#EFA98A}
 @media(max-width:600px){.crow{grid-template-columns:1fr}}
-.cf{max-width:820px;margin-top:56px}.cf h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:22px}
-.cf .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.cf{grid-column:2;grid-row:1/-1;margin:0;background:#1f1c1b;border:1px solid #3d3a38;border-radius:28px;padding:clamp(22px,3vw,40px)}
+@media(max-width:900px){#contact{display:block}.cf{margin-top:44px}}.cf h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:22px}
+.cf .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.cf [hidden]{display:none}
 .cf label,.cf fieldset{display:block;font-size:14px;color:#a8a39f;margin-bottom:16px}.cf fieldset{border:0;padding:0}.cf legend{margin-bottom:8px;font-size:14px;color:#a8a39f}
-.cf input:not([type=radio]):not(.hp),.cf select,.cf textarea{display:block;width:100%;margin-top:6px;background:#242120;border:1px solid #3d3a38;border-radius:12px;padding:13px 14px;color:#ECE8E4;font:16px var(--f);transition:border-color .2s}
+.cf input:not([type=radio]):not(.hp),.cf select,.cf textarea{display:block;width:100%;margin-top:6px;background:#2b2725;border:1px solid #3d3a38;border-radius:12px;padding:13px 14px;color:#ECE8E4;font:16px var(--f);transition:border-color .2s}
 .cf input:focus,.cf select:focus,.cf textarea:focus{border-color:#ECE8E4;outline:0}
 .cf .opts{display:flex;gap:24px}.cf .opts label{display:flex;align-items:center;gap:8px;margin:0;color:#ECE8E4;font-size:15px}.cf .opts input{accent-color:#EFA98A}
 .hp{position:absolute;left:-9999px;opacity:0}
@@ -175,7 +176,10 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 <h2>Contact</h2>
 <div class="crow"><span>Email</span><a href="mailto:shinkarprathmesh8093@gmail.com">shinkarprathmesh8093@gmail.com</a></div>
 <div class="crow"><span>LinkedIn</span><a href="https://linkedin.com/in/prathameshshinkar" target="_blank" rel="noopener">linkedin.com/in/prathameshshinkar</a></div>
-<div class="crow" style="border-bottom:1px solid #3d3a38"><span>GitHub</span><a href="https://github.com/prathamesh8093" target="_blank" rel="noopener">github.com/prathamesh8093</a></div>
+<div class="crow"><span>GitHub</span><a href="https://github.com/prathamesh8093" target="_blank" rel="noopener">github.com/prathamesh8093</a></div>
+<div class="crow"><span>Location</span><b>Pune, Maharashtra, India</b></div>
+<div class="crow"><span>Open to</span><b>Software Developer roles</b></div>
+<p class="help">Prefer a call? Choose “Phone call” in the form, add your number and a good time, and I’ll get back to you.</p>
 <form id="cf" class="cf">
 <h3>Send me a message</h3>
 <div class="g2">
@@ -186,7 +190,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 </div>
 <fieldset><legend>Preferred contact method *</legend><div class="opts"><label><input type="radio" name="contact_method" value="Email" checked> Email</label><label><input type="radio" name="contact_method" value="Phone call"> Phone call</label></div></fieldset>
 <label id="btw" hidden>Best time to call<input name="best_time" placeholder="e.g. weekdays after 6 pm IST"></label>
-<label>Message *<textarea name="message" rows="5" required></textarea></label>
+<label>Message *<textarea name="message" rows="4" required></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="send" type="submit">Send message</button>
 <p id="fs" role="status"></p>
