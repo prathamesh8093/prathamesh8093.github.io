@@ -9,7 +9,19 @@
 :root{--bg:#ECE8E4;--bg2:#F4F1ED;--wall:#D9D5D0;--ink:#1A1818;--mute:#6f6b68;--line:#cfcac5;--card:#F4F1ED;--glow1:#EFA98A;--glow2:#E3C2CB;
 --f:'Figtree',system-ui,sans-serif;--d:'Bricolage Grotesque','Figtree',system-ui,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b1a;--bg2:#262321;--wall:#2d2a28;--ink:#ECE8E4;--mute:#a09b97;--line:#3a3633;--card:#262321}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d1b1a;--bg2:#262321;--wall:#2d2a28;--ink:#ECE8E4;--mute:#a09b97;--line:#3a3633;--card:#262321;--glow1:#6e4535;--glow2:#4d3a42}
+:root[data-theme="dark"] .b3{background:#3a3633}
+body,nav,.proj,.time,.sk{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
+.cord{position:fixed;top:0;right:clamp(10px,2.2vw,34px);z-index:60;width:34px;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 0}
+.cord .in{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+.cord.pull{animation:pull .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pull{0%{transform:translateY(0)}28%{transform:translateY(24px)}100%{transform:translateY(0)}}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.rope{width:5px;height:clamp(90px,14vh,140px);border-radius:3px;background:repeating-linear-gradient(135deg,#b3a283 0 2px,#e9dfca 2px 4px);box-shadow:1px 0 2px rgba(0,0,0,.25)}
+.cap{width:16px;height:11px;border-radius:3px 3px 5px 5px;background:linear-gradient(90deg,#a8802f,#f0d68f 45%,#a8802f)}
+.glass{width:28px;height:36px;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;background:radial-gradient(circle at 35% 30%,#fffbe0,#ffd56e 55%,#e1a63a);box-shadow:0 0 34px 12px rgba(255,200,90,.55);transition:box-shadow .5s ease,filter .5s ease}
+:root[data-theme="dark"] .glass{background:radial-gradient(circle at 35% 30%,#7d7873,#46423f 60%,#2b2826);box-shadow:0 0 0 rgba(255,200,90,0)}
+@media(max-width:820px){nav{padding-right:58px}}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--f);overflow-x:hidden;line-height:1.5}
@@ -68,7 +80,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .proj .chips span{background:var(--bg2)}
 /* education */
 #story{background:linear-gradient(135deg,#f4ede7,var(--bg2) 35%,var(--bg2) 70%,#ecd6da)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #story{background:var(--bg2)}}
+:root[data-theme="dark"] #story{background:var(--bg2)}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1300px}
 .left{position:sticky;top:22vh;align-self:start}
 .left h2{font-size:clamp(36px,4.6vw,66px)}
@@ -98,6 +110,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 </head>
 <body>
 <div id="loader"><b id="pct">0</b></div>
+<button class="cord" id="cord" aria-label="Toggle light and dark mode" aria-pressed="true"><span class="in"><span class="rope"></span><span class="cap"></span><span class="glass"></span></span></button>
 <div class="bg3d" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <nav>
 <ul><li><a href="#home">Home</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#story">Education</a></li><li><a href="#contact">Contact</a></li></ul>
@@ -157,6 +170,11 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* light bulb pull cord: bulb on = light mode, bulb off = dark mode */
+var root=document.documentElement,cord=$('#cord'),saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+function setTheme(t,store){root.setAttribute('data-theme',t);cord.setAttribute('aria-pressed',String(t==='light'));if(store){try{localStorage.setItem('theme',t)}catch(e){}}}
+setTheme(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+cord.addEventListener('click',function(){cord.classList.remove('pull');void cord.offsetWidth;cord.classList.add('pull');setTimeout(function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',true)},180)});
 /* loader */
 var n=0,p=$('#pct'),t=setInterval(function(){n+=Math.ceil(Math.random()*9);if(n>=100){n=100;clearInterval(t);setTimeout(function(){$('#loader').classList.add('done')},250)}p.textContent=n},60);
 /* clock */
